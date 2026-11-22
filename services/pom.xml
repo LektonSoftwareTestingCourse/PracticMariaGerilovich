@@ -38,6 +38,39 @@
 
     <profiles>
         <profile>
+            <id>integration-tests</id>
+            <modules>
+                <module>common</module>
+                <module>card-management</module>
+                <module>authorization</module>
+                <module>switch</module>
+                <!-- Chain IT copies all four packaged service JARs into containers. -->
+                <module>transaction-logger</module>
+            </modules>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <services.directory>${project.basedir}/..</services.directory>
+                                <api.version>1.44</api.version>
+                            </systemPropertyVariables>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
             <id>api-tests</id>
             <modules>
                 <module>api-tests</module>
