@@ -56,6 +56,7 @@
                             <systemPropertyVariables>
                                 <services.directory>${project.basedir}/..</services.directory>
                                 <api.version>1.44</api.version>
+                                <spring.amqp.deserialization.trust.all>true</spring.amqp.deserialization.trust.all>
                             </systemPropertyVariables>
                         </configuration>
                         <executions>

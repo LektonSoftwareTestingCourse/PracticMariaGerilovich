@@ -50,7 +50,7 @@ class AuthorizationChainIT {
 
     @Container
     static final RabbitMQContainer RABBIT = new RabbitMQContainer("rabbitmq:3.13-management-alpine")
-            .withEnv("RABBITMQ_DEFAULT_USER", "smp").withEnv("RABBITMQ_DEFAULT_PASS", "smp")
+            .withEnv("RABBITMQ_DEFAULT_USER", "smp").withAdminPassword("smp")
             .withNetwork(NETWORK).withNetworkAliases("rabbit");
 
     @Container
