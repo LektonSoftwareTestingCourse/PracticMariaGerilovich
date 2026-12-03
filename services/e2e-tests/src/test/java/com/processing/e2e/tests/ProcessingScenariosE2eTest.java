@@ -472,7 +472,8 @@ public class ProcessingScenariosE2eTest {
         }
         Files.createDirectories(EVIDENCE);
         Path file = EVIDENCE.resolve(result.getMethod().getMethodName() + "-" + UUID.randomUUID() + ".json");
-        JSON.writerWithDefaultPrettyPrinter().writeValue(file.toFile(), evidence);
+        String report = JSON.writerWithDefaultPrettyPrinter().writeValueAsString(evidence);
+        Files.writeString(file, report + System.lineSeparator());
     }
 
     @FunctionalInterface
