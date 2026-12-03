@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="5" passed="2" failed="3" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-03T21:53:47 MSK" name="Command line suite" finished-at="2026-12-03T21:54:21 MSK" duration-ms="34877">
+    <groups>
+    </groups>
+    <test started-at="2026-12-03T21:53:47 MSK" name="Command line test" finished-at="2026-12-03T21:54:21 MSK" duration-ms="34877">
+      <class name="com.processing.e2e.tests.Practice7E2eTest">
+        <test-method is-config="true" signature="waitForStack()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:53:47 MSK" name="waitForStack" finished-at="2026-12-03T21:53:50 MSK" duration-ms="3017" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- waitForStack -->
+        <test-method is-config="true" signature="isolateScenario()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:53:50 MSK" name="isolateScenario" finished-at="2026-12-03T21:53:50 MSK" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- isolateScenario -->
+        <test-method signature="rollbackIsIdempotent()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:53:50 MSK" name="rollbackIsIdempotent" description="SC-004: rollback restores money once for the same RRN" finished-at="2026-12-03T21:54:07 MSK" duration-ms="16901" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[The following asserts failed:
+repeated rollback response: {"id":"621d2ad4-3ee9-475a-8a5d-bac4b3966055","pan":"4000004571177405","bin":"400000","cardholderName":"MARIA GERILOVICH","expiryDate":"2029-12","status":"ACTIVE","currencyCode":"643","dailyLimit":5000000,"monthlyLimit":50000000,"availableBalance":1150000,"issuerId":"ISS001","createdAt":"2026-12-03T18:53:50.283630Z"} expected [409] but found [200] {"id":"621d2ad4-3ee9-475a-8a5d-bac4b3966055","pan":"4000004571177405","bin":"400000","cardholderName":"MARIA GERILOVICH","expiryDate":"2029-12","status":"ACTIVE","currencyCode":"643","dailyLimit":5000000,"monthlyLimit":50000000,"availableBalance":1150000,"issuerId":"ISS001","createdAt":"2026-12-03T18:53:50.283630Z"} expected [409] but found [200],
+repeated rollback data: amount: 1150000 expected [0] but found [1] amount: 1150000 expected [0] but found [1],
+rollback async trace: Condition with alias 'CardServiceRollbackEvent delivered for 4000004571177405' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. Condition with alias 'CardServiceRollbackEvent delivered for 4000004571177405' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. expected [1] but found [2]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: The following asserts failed:
+repeated rollback response: {"id":"621d2ad4-3ee9-475a-8a5d-bac4b3966055","pan":"4000004571177405","bin":"400000","cardholderName":"MARIA GERILOVICH","expiryDate":"2029-12","status":"ACTIVE","currencyCode":"643","dailyLimit":5000000,"monthlyLimit":50000000,"availableBalance":1150000,"issuerId":"ISS001","createdAt":"2026-12-03T18:53:50.283630Z"} expected [409] but found [200] {"id":"621d2ad4-3ee9-475a-8a5d-bac4b3966055","pan":"4000004571177405","bin":"400000","cardholderName":"MARIA GERILOVICH","expiryDate":"2029-12","status":"ACTIVE","currencyCode":"643","dailyLimit":5000000,"monthlyLimit":50000000,"availableBalance":1150000,"issuerId":"ISS001","createdAt":"2026-12-03T18:53:50.283630Z"} expected [409] but found [200],
+repeated rollback data: amount: 1150000 expected [0] but found [1] amount: 1150000 expected [0] but found [1],
+rollback async trace: Condition with alias 'CardServiceRollbackEvent delivered for 4000004571177405' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. Condition with alias 'CardServiceRollbackEvent delivered for 4000004571177405' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. expected [1] but found [2]
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+at com.processing.e2e.tests.Practice7E2eTest.rollbackIsIdempotent(Practice7E2eTest.java:182)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- rollbackIsIdempotent -->
+        <test-method is-config="true" signature="saveEvidence(org.testng.ITestResult)[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="saveEvidence" finished-at="2026-12-03T21:54:07 MSK" duration-ms="101" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=rollbackIsIdempotent status=FAILURE method=Practice7E2eTest.rollbackIsIdempotent()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveEvidence -->
+        <test-method signature="purchaseApproved()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="purchaseApproved" description="SC-001: APPROVED purchase reserves the exact amount and reaches both consumers" finished-at="2026-12-03T21:54:07 MSK" duration-ms="551" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- purchaseApproved -->
+        <test-method is-config="true" signature="isolateScenario()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="isolateScenario" finished-at="2026-12-03T21:54:07 MSK" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- isolateScenario -->
+        <test-method is-config="true" signature="saveEvidence(org.testng.ITestResult)[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="saveEvidence" finished-at="2026-12-03T21:54:07 MSK" duration-ms="90" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=purchaseApproved status=SUCCESS method=Practice7E2eTest.purchaseApproved()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveEvidence -->
+        <test-method signature="malformedEventDeadLettered()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="malformedEventDeadLettered" description="SC-005: malformed log message reaches DLQ without altering the approved purchase" finished-at="2026-12-03T21:54:08 MSK" duration-ms="1097" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- malformedEventDeadLettered -->
+        <test-method is-config="true" signature="isolateScenario()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:07 MSK" name="isolateScenario" finished-at="2026-12-03T21:54:07 MSK" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- isolateScenario -->
+        <test-method is-config="true" signature="saveEvidence(org.testng.ITestResult)[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:08 MSK" name="saveEvidence" finished-at="2026-12-03T21:54:08 MSK" duration-ms="96" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=malformedEventDeadLettered status=SUCCESS method=Practice7E2eTest.malformedEventDeadLettered()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveEvidence -->
+        <test-method signature="insufficientFunds()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:08 MSK" name="insufficientFunds" description="SC-002: insufficient funds returns 51 without reservation or limit changes" finished-at="2026-12-03T21:54:16 MSK" duration-ms="7507" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[The following asserts failed:
+data: amount: -50000 expected [0] but found [-1] amount: -50000 expected [0] but found [-1],
+async trace: Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. no reserve notification expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: The following asserts failed:
+data: amount: -50000 expected [0] but found [-1] amount: -50000 expected [0] but found [-1],
+async trace: Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. no reserve notification expected [true] but found [false]
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+at com.processing.e2e.tests.Practice7E2eTest.assertDecline(Practice7E2eTest.java:271)
+at com.processing.e2e.tests.Practice7E2eTest.insufficientFunds(Practice7E2eTest.java:125)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- insufficientFunds -->
+        <test-method is-config="true" signature="isolateScenario()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:08 MSK" name="isolateScenario" finished-at="2026-12-03T21:54:08 MSK" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- isolateScenario -->
+        <test-method is-config="true" signature="saveEvidence(org.testng.ITestResult)[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:16 MSK" name="saveEvidence" finished-at="2026-12-03T21:54:16 MSK" duration-ms="92" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=insufficientFunds status=FAILURE method=Practice7E2eTest.insufficientFunds()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveEvidence -->
+        <test-method is-config="true" signature="isolateScenario()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:16 MSK" name="isolateScenario" finished-at="2026-12-03T21:54:16 MSK" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- isolateScenario -->
+        <test-method signature="dailyLimitExceeded()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:16 MSK" name="dailyLimitExceeded" description="SC-003: daily limit returns 61 without changing money or usage counters" finished-at="2026-12-03T21:54:21 MSK" duration-ms="5300" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[The following asserts failed:
+data: no money, reservation or usage changes no money, reservation or usage changes,
+async trace: Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. one logged transaction for the new PAN expected [1] but found [0]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: The following asserts failed:
+data: no money, reservation or usage changes no money, reservation or usage changes,
+async trace: Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. one logged transaction for the new PAN expected [1] but found [0]
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+at com.processing.e2e.tests.Practice7E2eTest.assertDecline(Practice7E2eTest.java:271)
+at com.processing.e2e.tests.Practice7E2eTest.dailyLimitExceeded(Practice7E2eTest.java:133)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.TestNG.privateMain(TestNG.java:1430)
+at org.testng.TestNG.main(TestNG.java:1394)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- dailyLimitExceeded -->
+        <test-method is-config="true" signature="saveEvidence(org.testng.ITestResult)[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce]" started-at="2026-12-03T21:54:21 MSK" name="saveEvidence" finished-at="2026-12-03T21:54:21 MSK" duration-ms="95" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=dailyLimitExceeded status=FAILURE method=Practice7E2eTest.dailyLimitExceeded()[pri:0, instance:com.processing.e2e.tests.Practice7E2eTest@758a34ce] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- saveEvidence -->
+      </class> <!-- com.processing.e2e.tests.Practice7E2eTest -->
+    </test> <!-- Command line test -->
+  </suite> <!-- Command line suite -->
+</testng-results>

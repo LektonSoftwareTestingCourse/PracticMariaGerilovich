@@ -1,0 +1,234 @@
+{
+  "startedAt" : "2026-12-03T18:53:29.600946800Z",
+  "stan" : "038105",
+  "terminalId" : "22C0A04C",
+  "merchantId" : "24019C3320224A9",
+  "createCardRequest" : {
+    "bin" : "400000",
+    "initialBalance" : 1000000,
+    "monthlyLimit" : 50000000,
+    "currencyCode" : "643",
+    "cardholderName" : "MARIA GERILOVICH",
+    "dailyLimit" : 5000000
+  },
+  "createCard" : {
+    "body" : "{\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1000000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612574982Z\"}",
+    "httpStatus" : 201
+  },
+  "pan" : "4000005018731621",
+  "before" : {
+    "cards" : [ {
+      "available_balance" : "1000000"
+    } ],
+    "limit_usage" : [ ],
+    "reservations" : [ ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:53:29.677207500Z",
+    "transactions" : [ ],
+    "outbox" : [ ],
+    "notifications" : [ ]
+  },
+  "purchaseRequest" : {
+    "mti" : "0100",
+    "stan" : "038105",
+    "pan" : "4000005018731621",
+    "processingCode" : "000000",
+    "amount" : 150000,
+    "currencyCode" : "643",
+    "transmissionDateTime" : "2026-12-03T18:53:29.709847100Z",
+    "terminalId" : "22C0A04C",
+    "merchantId" : "24019C3320224A9",
+    "mcc" : "5411",
+    "acquirerId" : "ACQ001"
+  },
+  "purchase" : {
+    "body" : "{\"mti\":\"0100\",\"stan\":\"038105\",\"rrn\":\"633700000003\",\"authCode\":\"V2HCPJ\",\"responseCode\":\"00\",\"status\":\"APPROVED\",\"declineReason\":null,\"processingTimeMs\":23}",
+    "httpStatus" : 200
+  },
+  "cardObservation" : {
+    "body" : "{\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1150000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612575Z\"}",
+    "httpStatus" : 200
+  },
+  "loggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"a7eeb8b9-adfd-4fde-841a-8fc582bc6bb3\",\"mti\":\"0100\",\"stan\":\"038105\",\"rrn\":\"633700000003\",\"pan\":\"4000005018731621\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"22C0A04C\",\"terminalType\":null,\"merchantId\":\"24019C3320224A9\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"APPROVED\",\"declineReason\":null,\"authCode\":\"V2HCPJ\",\"processingTimeMs\":23,\"transmissionDateTime\":\"2026-12-03T18:53:29.709847Z\",\"createdAt\":\"2026-12-03T18:53:29.761211Z\"}]}",
+    "httpStatus" : 200
+  },
+  "rollback" : {
+    "body" : "{\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1000000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612575Z\"}",
+    "httpStatus" : 200
+  },
+  "afterFirstRollback" : {
+    "cards" : [ {
+      "available_balance" : "1000000"
+    } ],
+    "limit_usage" : [ {
+      "usage_date" : "2026-12-03",
+      "daily_amount" : "150000.00",
+      "monthly_amount" : "150000.00"
+    } ],
+    "reservations" : [ {
+      "rrn" : "633700000003",
+      "reservation_amount" : "150000",
+      "status" : "ROLLED_BACK"
+    } ],
+    "reservation_rollbacks" : [ {
+      "rrn" : "633700000003",
+      "rollback_amount" : "150000"
+    } ],
+    "capturedAt" : "2026-12-03T18:53:30.469102800Z",
+    "transactions" : [ {
+      "id" : "a7eeb8b9-adfd-4fde-841a-8fc582bc6bb3",
+      "mti" : "0100",
+      "stan" : "038105",
+      "rrn" : "633700000003",
+      "pan" : "4000005018731621",
+      "processing_code" : "000000",
+      "amount" : "150000",
+      "currency_code" : "643",
+      "terminal_id" : "22C0A04C",
+      "terminal_type" : null,
+      "merchant_id" : "24019C3320224A9",
+      "mcc" : "5411",
+      "acquirer_id" : "ACQ001",
+      "issuer_id" : "ISS001",
+      "acquiring_fee" : null,
+      "status" : "APPROVED",
+      "decline_reason" : null,
+      "auth_code" : "V2HCPJ",
+      "processing_time_ms" : "23",
+      "transmission_date_time" : "2026-12-03 21:53:29.709847+03",
+      "created_at" : "2026-12-03 21:53:29.761211+03"
+    } ],
+    "outbox" : [ {
+      "id" : "e1808f08-f069-4709-8deb-2daecf4559f1",
+      "event_type" : "CardServiceReserveEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000005018731621\",\"rrn\":\"633700000003\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:29.741901",
+      "processed_at" : "2026-12-03 21:53:30.230861+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    }, {
+      "id" : "d29e2439-ddd5-45be-a058-a1ffdae9c3bd",
+      "event_type" : "CardServiceRollbackEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000005018731621\",\"rrn\":\"633700000003\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:30.343943",
+      "processed_at" : null,
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PENDING"
+    } ],
+    "notifications" : [ {
+      "id" : "210f2fb5-fa2c-455b-9167-66fce16d3c59",
+      "event_type" : "CardServiceReserveEvent",
+      "routing_key" : "card.CardServiceReserveEvent",
+      "payload" : "{\"pan\": \"4000005018731621\", \"rrn\": \"633700000003\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:53:30.235749+03"
+    } ]
+  },
+  "repeatRollback" : {
+    "body" : "{\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1150000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612575Z\"}",
+    "httpStatus" : 200
+  },
+  "test" : "rollbackIsIdempotent",
+  "testngStatus" : 2,
+  "finishedAt" : "2026-12-03T18:53:45.728402300Z",
+  "failure" : "java.lang.AssertionError: The following asserts failed:\n\trepeated rollback response: {\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1150000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612575Z\"} expected [409] but found [200] {\"id\":\"0a53ecac-1057-4604-b821-c153c0ee83ef\",\"pan\":\"4000005018731621\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1150000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:29.612575Z\"} expected [409] but found [200],\n\trepeated rollback data: amount: 1150000 expected [0] but found [1] amount: 1150000 expected [0] but found [1],\n\trollback async trace: Condition with alias 'CardServiceRollbackEvent delivered for 4000005018731621' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. Condition with alias 'CardServiceRollbackEvent delivered for 4000005018731621' didn't complete within 15 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest expected [1] but found [2]. expected [1] but found [2]",
+  "after" : {
+    "cards" : [ {
+      "available_balance" : "1150000"
+    } ],
+    "limit_usage" : [ {
+      "usage_date" : "2026-12-03",
+      "daily_amount" : "150000.00",
+      "monthly_amount" : "150000.00"
+    } ],
+    "reservations" : [ {
+      "rrn" : "633700000003",
+      "reservation_amount" : "150000",
+      "status" : "ROLLED_BACK"
+    } ],
+    "reservation_rollbacks" : [ {
+      "rrn" : "633700000003",
+      "rollback_amount" : "150000"
+    }, {
+      "rrn" : "633700000003",
+      "rollback_amount" : "150000"
+    } ],
+    "capturedAt" : "2026-12-03T18:53:45.770441700Z",
+    "transactions" : [ {
+      "id" : "a7eeb8b9-adfd-4fde-841a-8fc582bc6bb3",
+      "mti" : "0100",
+      "stan" : "038105",
+      "rrn" : "633700000003",
+      "pan" : "4000005018731621",
+      "processing_code" : "000000",
+      "amount" : "150000",
+      "currency_code" : "643",
+      "terminal_id" : "22C0A04C",
+      "terminal_type" : null,
+      "merchant_id" : "24019C3320224A9",
+      "mcc" : "5411",
+      "acquirer_id" : "ACQ001",
+      "issuer_id" : "ISS001",
+      "acquiring_fee" : null,
+      "status" : "APPROVED",
+      "decline_reason" : null,
+      "auth_code" : "V2HCPJ",
+      "processing_time_ms" : "23",
+      "transmission_date_time" : "2026-12-03 21:53:29.709847+03",
+      "created_at" : "2026-12-03 21:53:29.761211+03"
+    } ],
+    "outbox" : [ {
+      "id" : "e1808f08-f069-4709-8deb-2daecf4559f1",
+      "event_type" : "CardServiceReserveEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000005018731621\",\"rrn\":\"633700000003\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:29.741901",
+      "processed_at" : "2026-12-03 21:53:30.230861+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    }, {
+      "id" : "d29e2439-ddd5-45be-a058-a1ffdae9c3bd",
+      "event_type" : "CardServiceRollbackEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000005018731621\",\"rrn\":\"633700000003\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:30.343943",
+      "processed_at" : "2026-12-03 21:53:31.237492+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    }, {
+      "id" : "ae71e921-d398-48ee-91e4-d76208676ec2",
+      "event_type" : "CardServiceRollbackEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_ROLLBACK\",\"pan\":\"4000005018731621\",\"rrn\":\"633700000003\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:30.515822",
+      "processed_at" : "2026-12-03 21:53:31.238152+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    } ],
+    "notifications" : [ {
+      "id" : "210f2fb5-fa2c-455b-9167-66fce16d3c59",
+      "event_type" : "CardServiceReserveEvent",
+      "routing_key" : "card.CardServiceReserveEvent",
+      "payload" : "{\"pan\": \"4000005018731621\", \"rrn\": \"633700000003\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:53:30.235749+03"
+    }, {
+      "id" : "a4811c45-30ad-473e-90a1-224da309a8f4",
+      "event_type" : "CardServiceRollbackEvent",
+      "routing_key" : "card.CardServiceRollbackEvent",
+      "payload" : "{\"pan\": \"4000005018731621\", \"rrn\": \"633700000003\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:53:31.239744+03"
+    }, {
+      "id" : "b6c64eb2-2cb2-4204-8a35-49e0b8a341f0",
+      "event_type" : "CardServiceRollbackEvent",
+      "routing_key" : "card.CardServiceRollbackEvent",
+      "payload" : "{\"pan\": \"4000005018731621\", \"rrn\": \"633700000003\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:53:31.245609+03"
+    } ]
+  },
+  "finalLoggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"a7eeb8b9-adfd-4fde-841a-8fc582bc6bb3\",\"mti\":\"0100\",\"stan\":\"038105\",\"rrn\":\"633700000003\",\"pan\":\"4000005018731621\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"22C0A04C\",\"terminalType\":null,\"merchantId\":\"24019C3320224A9\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"APPROVED\",\"declineReason\":null,\"authCode\":\"V2HCPJ\",\"processingTimeMs\":23,\"transmissionDateTime\":\"2026-12-03T18:53:29.709847Z\",\"createdAt\":\"2026-12-03T18:53:29.761211Z\"}]}",
+    "httpStatus" : 200
+  }
+}

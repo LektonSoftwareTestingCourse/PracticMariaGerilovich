@@ -1,0 +1,80 @@
+{
+  "startedAt" : "2026-12-03T18:54:16.589101400Z",
+  "stan" : "466220",
+  "terminalId" : "DC8644C2",
+  "merchantId" : "CEDABC293DCB47C",
+  "createCardRequest" : {
+    "initialBalance" : 1000000,
+    "monthlyLimit" : 50000000,
+    "currencyCode" : "643",
+    "cardholderName" : "MARIA GERILOVICH",
+    "dailyLimit" : 100000,
+    "bin" : "400000"
+  },
+  "createCard" : {
+    "body" : "{\"id\":\"ec46144f-9c92-4387-8acd-c97f3253be84\",\"pan\":\"4000005794031246\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":100000,\"monthlyLimit\":50000000,\"availableBalance\":1000000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:54:16.601393791Z\"}",
+    "httpStatus" : 201
+  },
+  "pan" : "4000005794031246",
+  "before" : {
+    "cards" : [ {
+      "available_balance" : "1000000"
+    } ],
+    "limit_usage" : [ ],
+    "reservations" : [ ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:54:16.672863700Z",
+    "transactions" : [ ],
+    "outbox" : [ ],
+    "notifications" : [ ]
+  },
+  "purchaseRequest" : {
+    "mti" : "0100",
+    "stan" : "466220",
+    "pan" : "4000005794031246",
+    "processingCode" : "000000",
+    "amount" : 150000,
+    "currencyCode" : "643",
+    "transmissionDateTime" : "2026-12-03T18:54:16.752574400Z",
+    "terminalId" : "DC8644C2",
+    "merchantId" : "CEDABC293DCB47C",
+    "mcc" : "5411",
+    "acquirerId" : "ACQ001"
+  },
+  "purchase" : {
+    "body" : "{\"mti\":\"0100\",\"stan\":\"466220\",\"rrn\":null,\"authCode\":null,\"responseCode\":\"61\",\"status\":\"DECLINED\",\"declineReason\":\"EXCEEDS_AMOUNT_LIMIT\",\"processingTimeMs\":11}",
+    "httpStatus" : 200
+  },
+  "cardObservation" : {
+    "body" : "{\"id\":\"ec46144f-9c92-4387-8acd-c97f3253be84\",\"pan\":\"4000005794031246\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":100000,\"monthlyLimit\":50000000,\"availableBalance\":1000000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:54:16.601394Z\"}",
+    "httpStatus" : 200
+  },
+  "loggerSearch" : {
+    "body" : "{\"total\":0,\"transactions\":[]}",
+    "httpStatus" : 200
+  },
+  "test" : "dailyLimitExceeded",
+  "testngStatus" : 2,
+  "finishedAt" : "2026-12-03T18:54:21.890480Z",
+  "failure" : "java.lang.AssertionError: The following asserts failed:\n\tdata: no money, reservation or usage changes no money, reservation or usage changes,\n\tasync trace: Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. Condition with alias 'Logger stores the transaction for 4000005794031246' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest one logged transaction for the new PAN expected [1] but found [0]. one logged transaction for the new PAN expected [1] but found [0]",
+  "after" : {
+    "cards" : [ {
+      "available_balance" : "1000000"
+    } ],
+    "limit_usage" : [ {
+      "usage_date" : "2026-12-03",
+      "daily_amount" : "150000.00",
+      "monthly_amount" : "150000.00"
+    } ],
+    "reservations" : [ ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:54:21.936487400Z",
+    "transactions" : [ ],
+    "outbox" : [ ],
+    "notifications" : [ ]
+  },
+  "finalLoggerSearch" : {
+    "body" : "{\"total\":0,\"transactions\":[]}",
+    "httpStatus" : 200
+  }
+}

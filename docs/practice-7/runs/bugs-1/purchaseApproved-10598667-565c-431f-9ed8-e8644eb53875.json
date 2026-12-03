@@ -1,0 +1,120 @@
+{
+  "startedAt" : "2026-12-03T18:53:28.919949900Z",
+  "stan" : "038104",
+  "terminalId" : "19D21E7F",
+  "merchantId" : "DD0DB1CC45D047F",
+  "createCardRequest" : {
+    "bin" : "400000",
+    "initialBalance" : 1000000,
+    "monthlyLimit" : 50000000,
+    "currencyCode" : "643",
+    "cardholderName" : "MARIA GERILOVICH",
+    "dailyLimit" : 5000000
+  },
+  "createCard" : {
+    "body" : "{\"id\":\"f0988dba-731b-4ca3-a03e-ba2f3a8c7f38\",\"pan\":\"4000002127593919\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":1000000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:28.933772465Z\"}",
+    "httpStatus" : 201
+  },
+  "pan" : "4000002127593919",
+  "before" : {
+    "cards" : [ {
+      "available_balance" : "1000000"
+    } ],
+    "limit_usage" : [ ],
+    "reservations" : [ ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:53:29.000979400Z",
+    "transactions" : [ ],
+    "outbox" : [ ],
+    "notifications" : [ ]
+  },
+  "purchaseRequest" : {
+    "mti" : "0100",
+    "stan" : "038104",
+    "pan" : "4000002127593919",
+    "processingCode" : "000000",
+    "amount" : 150000,
+    "currencyCode" : "643",
+    "transmissionDateTime" : "2026-12-03T18:53:29.039610500Z",
+    "terminalId" : "19D21E7F",
+    "merchantId" : "DD0DB1CC45D047F",
+    "mcc" : "5411",
+    "acquirerId" : "ACQ001"
+  },
+  "purchase" : {
+    "body" : "{\"mti\":\"0100\",\"stan\":\"038104\",\"rrn\":\"633700000002\",\"authCode\":\"VZ13GC\",\"responseCode\":\"00\",\"status\":\"APPROVED\",\"declineReason\":null,\"processingTimeMs\":25}",
+    "httpStatus" : 200
+  },
+  "cardObservation" : {
+    "body" : "{\"id\":\"f0988dba-731b-4ca3-a03e-ba2f3a8c7f38\",\"pan\":\"4000002127593919\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":850000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:53:28.933772Z\"}",
+    "httpStatus" : 200
+  },
+  "loggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"b7baf85e-59a9-41fd-936f-3cf6aecc7a81\",\"mti\":\"0100\",\"stan\":\"038104\",\"rrn\":\"633700000002\",\"pan\":\"4000002127593919\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"19D21E7F\",\"terminalType\":null,\"merchantId\":\"DD0DB1CC45D047F\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"APPROVED\",\"declineReason\":null,\"authCode\":\"VZ13GC\",\"processingTimeMs\":25,\"transmissionDateTime\":\"2026-12-03T18:53:29.039611Z\",\"createdAt\":\"2026-12-03T18:53:29.092089Z\"}]}",
+    "httpStatus" : 200
+  },
+  "test" : "purchaseApproved",
+  "testngStatus" : 1,
+  "finishedAt" : "2026-12-03T18:53:29.507376Z",
+  "after" : {
+    "cards" : [ {
+      "available_balance" : "850000"
+    } ],
+    "limit_usage" : [ {
+      "usage_date" : "2026-12-03",
+      "daily_amount" : "150000.00",
+      "monthly_amount" : "150000.00"
+    } ],
+    "reservations" : [ {
+      "rrn" : "633700000002",
+      "reservation_amount" : "150000",
+      "status" : "RESERVED"
+    } ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:53:29.549100600Z",
+    "transactions" : [ {
+      "id" : "b7baf85e-59a9-41fd-936f-3cf6aecc7a81",
+      "mti" : "0100",
+      "stan" : "038104",
+      "rrn" : "633700000002",
+      "pan" : "4000002127593919",
+      "processing_code" : "000000",
+      "amount" : "150000",
+      "currency_code" : "643",
+      "terminal_id" : "19D21E7F",
+      "terminal_type" : null,
+      "merchant_id" : "DD0DB1CC45D047F",
+      "mcc" : "5411",
+      "acquirer_id" : "ACQ001",
+      "issuer_id" : "ISS001",
+      "acquiring_fee" : null,
+      "status" : "APPROVED",
+      "decline_reason" : null,
+      "auth_code" : "VZ13GC",
+      "processing_time_ms" : "25",
+      "transmission_date_time" : "2026-12-03 21:53:29.039611+03",
+      "created_at" : "2026-12-03 21:53:29.092089+03"
+    } ],
+    "outbox" : [ {
+      "id" : "a094bd5f-a9c2-4e17-9b32-666a0969ac4c",
+      "event_type" : "CardServiceReserveEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000002127593919\",\"rrn\":\"633700000002\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:53:29.074063",
+      "processed_at" : "2026-12-03 21:53:29.224089+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    } ],
+    "notifications" : [ {
+      "id" : "d06e9564-3171-4ccc-bbbb-dd1716113b4e",
+      "event_type" : "CardServiceReserveEvent",
+      "routing_key" : "card.CardServiceReserveEvent",
+      "payload" : "{\"pan\": \"4000002127593919\", \"rrn\": \"633700000002\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:53:29.230016+03"
+    } ]
+  },
+  "finalLoggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"b7baf85e-59a9-41fd-936f-3cf6aecc7a81\",\"mti\":\"0100\",\"stan\":\"038104\",\"rrn\":\"633700000002\",\"pan\":\"4000002127593919\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"19D21E7F\",\"terminalType\":null,\"merchantId\":\"DD0DB1CC45D047F\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"APPROVED\",\"declineReason\":null,\"authCode\":\"VZ13GC\",\"processingTimeMs\":25,\"transmissionDateTime\":\"2026-12-03T18:53:29.039611Z\",\"createdAt\":\"2026-12-03T18:53:29.092089Z\"}]}",
+    "httpStatus" : 200
+  }
+}

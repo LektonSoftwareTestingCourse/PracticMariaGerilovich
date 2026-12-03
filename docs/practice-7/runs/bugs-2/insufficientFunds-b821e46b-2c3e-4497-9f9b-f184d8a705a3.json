@@ -1,0 +1,121 @@
+{
+  "startedAt" : "2026-12-03T18:54:08.990009800Z",
+  "stan" : "466219",
+  "terminalId" : "03CE0013",
+  "merchantId" : "B858A80527B4463",
+  "createCardRequest" : {
+    "initialBalance" : 100000,
+    "monthlyLimit" : 50000000,
+    "currencyCode" : "643",
+    "cardholderName" : "MARIA GERILOVICH",
+    "dailyLimit" : 5000000,
+    "bin" : "400000"
+  },
+  "createCard" : {
+    "body" : "{\"id\":\"8ea87351-4e66-4278-b7f2-cde347bb5ded\",\"pan\":\"4000009079047158\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":100000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:54:09.002943994Z\"}",
+    "httpStatus" : 201
+  },
+  "pan" : "4000009079047158",
+  "before" : {
+    "cards" : [ {
+      "available_balance" : "100000"
+    } ],
+    "limit_usage" : [ ],
+    "reservations" : [ ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:54:09.062751Z",
+    "transactions" : [ ],
+    "outbox" : [ ],
+    "notifications" : [ ]
+  },
+  "purchaseRequest" : {
+    "mti" : "0100",
+    "stan" : "466219",
+    "pan" : "4000009079047158",
+    "processingCode" : "000000",
+    "amount" : 150000,
+    "currencyCode" : "643",
+    "transmissionDateTime" : "2026-12-03T18:54:09.135325300Z",
+    "terminalId" : "03CE0013",
+    "merchantId" : "B858A80527B4463",
+    "mcc" : "5411",
+    "acquirerId" : "ACQ001"
+  },
+  "purchase" : {
+    "body" : "{\"mti\":\"0100\",\"stan\":\"466219\",\"rrn\":null,\"authCode\":null,\"responseCode\":\"51\",\"status\":\"DECLINED\",\"declineReason\":\"INSUFFICIENT_FUNDS\",\"processingTimeMs\":22}",
+    "httpStatus" : 200
+  },
+  "cardObservation" : {
+    "body" : "{\"id\":\"8ea87351-4e66-4278-b7f2-cde347bb5ded\",\"pan\":\"4000009079047158\",\"bin\":\"400000\",\"cardholderName\":\"MARIA GERILOVICH\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000000,\"monthlyLimit\":50000000,\"availableBalance\":-50000,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-03T18:54:09.002944Z\"}",
+    "httpStatus" : 200
+  },
+  "loggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"33034b24-9b38-46fb-b36e-a884f5ede8f1\",\"mti\":\"0100\",\"stan\":\"466219\",\"rrn\":null,\"pan\":\"4000009079047158\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"03CE0013\",\"terminalType\":null,\"merchantId\":\"B858A80527B4463\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"DECLINED\",\"declineReason\":\"INSUFFICIENT_FUNDS\",\"authCode\":null,\"processingTimeMs\":22,\"transmissionDateTime\":\"2026-12-03T18:54:09.135325Z\",\"createdAt\":\"2026-12-03T18:54:09.185413Z\"}]}",
+    "httpStatus" : 200
+  },
+  "test" : "insufficientFunds",
+  "testngStatus" : 2,
+  "finishedAt" : "2026-12-03T18:54:16.498865600Z",
+  "failure" : "java.lang.AssertionError: The following asserts failed:\n\tdata: amount: -50000 expected [0] but found [-1] amount: -50000 expected [0] but found [-1],\n\tasync trace: Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. Assertion condition defined as a Lambda expression in com.processing.e2e.tests.Practice7E2eTest no reserve notification expected [true] but found [false] within 7 seconds. no reserve notification expected [true] but found [false]",
+  "after" : {
+    "cards" : [ {
+      "available_balance" : "-50000"
+    } ],
+    "limit_usage" : [ {
+      "usage_date" : "2026-12-03",
+      "daily_amount" : "150000.00",
+      "monthly_amount" : "150000.00"
+    } ],
+    "reservations" : [ {
+      "rrn" : "633700000007",
+      "reservation_amount" : "150000",
+      "status" : "RESERVED"
+    } ],
+    "reservation_rollbacks" : [ ],
+    "capturedAt" : "2026-12-03T18:54:16.539912900Z",
+    "transactions" : [ {
+      "id" : "33034b24-9b38-46fb-b36e-a884f5ede8f1",
+      "mti" : "0100",
+      "stan" : "466219",
+      "rrn" : null,
+      "pan" : "4000009079047158",
+      "processing_code" : "000000",
+      "amount" : "150000",
+      "currency_code" : "643",
+      "terminal_id" : "03CE0013",
+      "terminal_type" : null,
+      "merchant_id" : "B858A80527B4463",
+      "mcc" : "5411",
+      "acquirer_id" : "ACQ001",
+      "issuer_id" : "ISS001",
+      "acquiring_fee" : null,
+      "status" : "DECLINED",
+      "decline_reason" : "INSUFFICIENT_FUNDS",
+      "auth_code" : null,
+      "processing_time_ms" : "22",
+      "transmission_date_time" : "2026-12-03 21:54:09.135325+03",
+      "created_at" : "2026-12-03 21:54:09.185413+03"
+    } ],
+    "outbox" : [ {
+      "id" : "823e4875-2c8c-4004-ba25-73eb9ea394f2",
+      "event_type" : "CardServiceReserveEvent",
+      "payload" : "{\"type\":\"CARD_SERVICE_RESERVE\",\"pan\":\"4000009079047158\",\"rrn\":\"633700000007\",\"amount\":150000}",
+      "created_at" : "2026-12-03 18:54:09.168161",
+      "processed_at" : "2026-12-03 21:54:09.340439+03",
+      "retry_count" : "0",
+      "last_error" : null,
+      "status" : "PROCESSED"
+    } ],
+    "notifications" : [ {
+      "id" : "f032205b-2d94-412b-b6f1-56dd6c381cd4",
+      "event_type" : "CardServiceReserveEvent",
+      "routing_key" : "card.CardServiceReserveEvent",
+      "payload" : "{\"pan\": \"4000009079047158\", \"rrn\": \"633700000007\", \"amount\": 150000}",
+      "received_at" : "2026-12-03 21:54:09.34585+03"
+    } ]
+  },
+  "finalLoggerSearch" : {
+    "body" : "{\"total\":1,\"transactions\":[{\"id\":\"33034b24-9b38-46fb-b36e-a884f5ede8f1\",\"mti\":\"0100\",\"stan\":\"466219\",\"rrn\":null,\"pan\":\"4000009079047158\",\"processingCode\":\"000000\",\"amount\":150000,\"currencyCode\":\"643\",\"terminalId\":\"03CE0013\",\"terminalType\":null,\"merchantId\":\"B858A80527B4463\",\"mcc\":\"5411\",\"acquirerId\":\"ACQ001\",\"issuerId\":\"ISS001\",\"acquiringFee\":null,\"status\":\"DECLINED\",\"declineReason\":\"INSUFFICIENT_FUNDS\",\"authCode\":null,\"processingTimeMs\":22,\"transmissionDateTime\":\"2026-12-03T18:54:09.135325Z\",\"createdAt\":\"2026-12-03T18:54:09.185413Z\"}]}",
+    "httpStatus" : 200
+  }
+}
