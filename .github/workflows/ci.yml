@@ -75,6 +75,7 @@ jobs:
       actions: read
 
     strategy:
+      fail-fast: false
       matrix:
         service: [ gateway, switch, authorization, card-management, terminal-simulator, merchant-acquirer, transaction-logger ]
 
@@ -97,9 +98,18 @@ jobs:
     # с точной версией. Полные координаты берут версию из effective POM и в сеть
     # за метаданными не ходят.
     - name: Run java linter
-      run: mvn -B -f services/pom.xml -P${{ matrix.service }} org.apache.maven.plugins:maven-checkstyle-plugin:check
+      shell: bash
+      env:
+        SERVICE: ${{ matrix.service }}
+      run: |
+        args=(-B -f services/pom.xml "-P$SERVICE" org.apache.maven.plugins:maven-checkstyle-plugin:check)
+        if ! mvn "${args[@]}"; then
+          sleep 10
+          mvn -U "${args[@]}"
+        fi
 
     - name: Build services and run unit tests
+      id: build
       run: mvn -f services/pom.xml -P${{ matrix.service }} install -Dcheckstyle.skip=true
 
     - name: Publish Allure report
@@ -110,7 +120,9 @@ jobs:
         token: ${{ github.token }}
 
     - name: Upload JaCoCo report
-      if: always() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service)
+      if: >-
+        always() && !cancelled() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service) &&
+        (steps.build.outcome == 'success' || hashFiles(format('services/{0}/target/site/jacoco/jacoco.xml', matrix.service)) != '')
       uses: actions/upload-artifact@v4
       with:
         name: jacoco-report-${{ matrix.service }}
