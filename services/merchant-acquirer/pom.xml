@@ -15,6 +15,11 @@
     <description>Microservice for СМП processing simulator</description>
 
     <dependencies>
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!-- Web (REST API) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -1,0 +1,75 @@
+name: Publish Allure report
+description: Generate an Allure report and carry forward the history for this suite and ref.
+inputs:
+  suite:
+    description: Maven module under services/
+    required: true
+  token:
+    description: GitHub token with actions read permission
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Find test results
+      if: always() && !cancelled()
+      id: results
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+      run: |
+        results="services/$SUITE/target/allure-results"
+        if compgen -G "$results/*-result.json" > /dev/null; then
+          ref_key=$(printf '%s' "$GITHUB_REF" | sha256sum | cut -d ' ' -f 1)
+          printf 'path=%s\nhistory_name=allure-history-%s-%s\n' \
+            "$results" "$SUITE" "$ref_key" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Restore history from the previous workflow run
+      if: always() && !cancelled() && steps.results.outputs.path != ''
+      id: history
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        HISTORY_NAME: ${{ steps.results.outputs.history_name }}
+        RESULTS: ${{ steps.results.outputs.path }}
+      run: |
+        artifact_id=$(gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+          -f name="$HISTORY_NAME" -F per_page=100 | jq -sr --argjson run "$GITHUB_RUN_ID" '
+            [.[].artifacts[] | select(.expired == false and .workflow_run.id < $run)]
+            | max_by(.workflow_run.id) | .id // empty')
+        if [[ -n "$artifact_id" ]]; then
+          archive=$(mktemp)
+          trap 'rm -f -- "$archive"' EXIT
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id/zip" > "$archive"
+          unzip -q "$archive" -d "$RESULTS/history"
+        fi
+
+    - name: Generate report
+      if: always() && !cancelled() && steps.results.outputs.path != ''
+      id: report
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+      run: |
+        export ALLURE_RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        mvn -B -f "services/$SUITE/pom.xml" -P allure-ci allure:report
+
+    - name: Upload report
+      if: always() && !cancelled() && steps.report.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report-${{ inputs.suite }}
+        path: services/${{ inputs.suite }}/target/site/allure-maven-plugin/
+        if-no-files-found: error
+        retention-days: 30
+        overwrite: true
+
+    - name: Upload history
+      if: always() && !cancelled() && steps.history.outcome == 'success' && steps.report.outcome == 'success'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ steps.results.outputs.history_name }}
+        path: services/${{ inputs.suite }}/target/site/allure-maven-plugin/history/
+        if-no-files-found: error
+        retention-days: 30
+        overwrite: true
