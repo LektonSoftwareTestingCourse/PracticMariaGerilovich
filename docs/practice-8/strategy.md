@@ -4,6 +4,8 @@
 
 СМП принимает платёж в Gateway, маршрутизирует его через Switch, принимает решение в Authorization, резервирует средства в Card Management и сохраняет асинхронный след в Transaction Logger и Notification Service. В [стратегии практики 2](../practice-2/test-strategy.md) приоритет получили корректность решения, баланс и лимиты. К концу семестра эти требования проверяются на четырёх уровнях. Для пяти E2E-сценариев зафиксированы ожидания по ответу, состоянию данных и асинхронному следу. Штатный поток покупок проверяется отдельным нагрузочным smoke.
 
+На ветке `practice-8` успешно завершился отдельный прогон контрактных API-тестов. [Запуск API contract tests][api8].
+
 ## 2. Карта покрытия
 
 | Требование / сервис | Unit | API | Интеграционные | E2E | Нагрузка |
@@ -42,7 +44,13 @@
 
 ## 5. Метрики
 
-**Allure.** [Пайплайн unit-тестов][ci-file] и [пайплайн E2E][e2e-file] настроены на публикацию `allure-report-<модуль>` и восстановление истории предыдущего прогона того же модуля и ветки. Отчёт E2E собран из TestNG, все пять сценариев прошли в прямом и обратном порядке. На локальном графике Trend для Switch видны два запуска по 47 прошедших тестов. Ссылки на прогон Actions с этой настройкой и на опубликованный артефакт пока отсутствуют. Изменения `practice-8` остаются локальными. [Локальный скриншот Trend](img/allure-trend-local.png).
+**Allure.** В успешном запуске Java-матрицы опубликованы отчёты по модулям. Всего прошли 130 unit-тестов: Gateway — 32, Switch — 47, Authorization — 20, Card Management — 31. В истории каждого из этих отчётов сохранён один запуск. [Запуск CI Pipeline][ci8], [Gateway][allure-gateway], [Switch][allure-switch], [Authorization][allure-authorization], [Card Management][allure-card].
+
+![Allure Gateway из GitHub Actions, 32 успешных unit-теста](img/allure-gateway-ci.png)
+
+Trend опубликованного отчёта E2E показывает запуски № 1 и № 2, по пять успешных сценариев в каждом. Внутри каждого запуска сценарии прошли в прямом и обратном порядке. [Первый прогон E2E][e2e-first], [второй прогон E2E][e2e-second], [артефакт Allure с историей][allure-e2e]. [Скриншот отдельной локальной проверки Trend для Switch](img/allure-trend-local.png).
+
+![Allure E2E из GitHub Actions с двумя запусками в Trend](img/allure-e2e-trend-ci.png)
 
 **Тренд покрытия ветвей.** Из `jacoco.xml` каждого артефакта взят счётчик `BRANCH` на уровне отчёта. В скобках указано число покрытых ветвей и их общее число.
 
@@ -51,8 +59,13 @@
 | [№ 43302199871 · 12.11][ci5] | 32,53% (54/166) | 75,00% (54/72) | 16,67% (18/108) | 20,09% (44/219) |
 | [№ 45059640364 · 22.11][ci6] | 32,53% (54/166) | 75,00% (54/72) | 16,67% (18/108) | 20,09% (44/219) |
 | [№ 47197530174 · 03.12][ci7] | 32,53% (54/166) | 75,00% (54/72) | 16,67% (18/108) | 20,09% (44/219) |
+| [№ 50160460190 · 18.12 мск][ci8] | 32,53% (54/166) | 75,00% (54/72) | 16,67% (18/108) | 20,09% (44/219) |
 
-За три CI-прогона покрытие unit-ветвей стабильно. В Switch у `AuthorizationClient` пройдены 2 из 18 ветвей, у `CircuitBreakerFilter` Gateway не пройдены все 14, у `CardManagementClientImpl` в Authorization все 36, у `CardServiceImpl` все 32. Приоритет имеют ветви с бизнес-последствиями, например обработка таймаута и отказа при резервировании. По закону Гудхарта рост процента сам по себе не доказывает качества проверок. Поздние интеграционные и E2E-проверки добавили свидетельства о состоянии БД и брокере, хотя эти unit-отчёты их не отражают.
+За четыре CI-прогона покрытие unit-ветвей стабильно. В Switch у `AuthorizationClient` пройдены 2 из 18 ветвей, у `CircuitBreakerFilter` Gateway не пройдены все 14, у `CardManagementClientImpl` в Authorization все 36, у `CardServiceImpl` все 32. Приоритет имеют ветви с бизнес-последствиями, например обработка таймаута и отказа при резервировании. По закону Гудхарта рост процента сам по себе не доказывает качества проверок. Поздние интеграционные и E2E-проверки добавили свидетельства о состоянии БД и брокере, хотя эти unit-отчёты их не отражают.
+
+В строке `Total` отчёта Gateway указано `112 of 166` в столбце `Missed Branches`. Значит, покрыты 54 из 166 ветвей. В HTML показаны целые 32%, в таблице приведено 32,53% по счётчикам XML. [Артефакт JaCoCo Gateway][jacoco-gateway].
+
+![JaCoCo Gateway из GitHub Actions, 112 из 166 ветвей пропущено](img/jacoco-gateway-ci.png)
 
 **Нагрузочный smoke.** При заданных 5 RPS через Gateway прошли 1 523 покупки за 305 секунд после отдельного разогрева. p95 клиента и Gateway составил 37,0 мс, доля ошибок 0%, фактический поток 4,993 RPS. В Logger найдены все записи, Ready и Unacked оставались нулевыми в замерах. Признаков деградации при этом профиле не обнаружено. [Профиль, результаты и интерпретация][load].
 
@@ -103,8 +116,16 @@
 [br3]: ../practice-7/e2e-report.md#br-003-отказ-61-отсутствует-в-журнале-транзакций
 [br4]: ../practice-7/e2e-report.md#br-004-повтор-возврата-по-тому-же-rrn-зачисляет-сумму-второй-раз
 [load]: load-report.md
-[ci-file]: ../../.github/workflows/ci.yml
-[e2e-file]: ../../.github/workflows/e2e-tests.yml
 [ci5]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/43302199871
 [ci6]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/45059640364
 [ci7]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/47197530174
+[ci8]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190
+[api8]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50158620876
+[allure-gateway]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190/artifacts/17165432536
+[allure-switch]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190/artifacts/17165771820
+[allure-authorization]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190/artifacts/17163419566
+[allure-card]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190/artifacts/17166221099
+[jacoco-gateway]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460190/artifacts/17165527530
+[e2e-first]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50158621111
+[e2e-second]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460227
+[allure-e2e]: https://github.com/LektonSoftwareTestingCourse/PracticMariaGerilovich/actions/runs/50160460227/artifacts/17163614696
